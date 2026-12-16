@@ -209,23 +209,24 @@
       [['← →', 'A D'], '移动'],
       [['V', 'K'], '跳跃 / 二段跳（空中再按）'],
       [['C', 'J'], '攻击 · 长按蓄力 / 光刃'],
-      [['↓+V', '空格'], '地面：滑铲 / 冲刺 / 下穿'],
-      [['↓+V', '空格'], '空中：冲刺 / 砸地（见角色）'],
+      [['↓+V', '空格'], '冲刺：地面滑铲 / 空中冲刺'],
+      [['↓+V'], '↓+V：平台下穿 / 超级装甲砸地'],
+      [['空格', 'V'], '大跳：冲刺中或冲刺后按 V'],
       [['↑ ↓'], '攀爬梯子'],
       [['Q/E', '1-8', 'T'], '切换武器 · 选关界面切角色'],
       [['ENTER', 'M'], '暂停 / 确认 · 静音']
     ];
-    let ry = 54.0;
+    let ry = 50.6;
     for (let i = 0; i < rows.length; i++) {
       let kx = 13;
       for (let k = 0; k < rows[i][0].length; k++) {
         const txt = rows[i][0][k];
-        const kw = Math.max(10, T.width(ctx, txt, { size: 6.5, weight: 800, kind: 'mono' }) + 6);
-        keycap(ctx, kx, ry, txt, kw);
+        const kw = Math.max(10, T.width(ctx, txt, { size: 6.4, weight: 800, kind: 'mono' }) + 6);
+        keycap(ctx, kx, ry, txt, kw, { h: 11, size: 6.4 });
         kx += kw + 1.8;
       }
-      T.draw(ctx, rows[i][1], 13, ry + 16.2, { size: 7.0, weight: 700, color: '#cfe2ff', spacing: 0.1 });
-      ry += 21.3;
+      T.draw(ctx, rows[i][1], 13, ry + 15.4, { size: 6.9, weight: 700, color: '#cfe2ff', spacing: 0.1 });
+      ry += 19.4;
     }
 
     // 右列：流程提示

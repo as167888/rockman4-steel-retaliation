@@ -16,38 +16,38 @@
     rock: {
       id: 'rock', name: 'ROCKMAN', cn: '洛克人', role: '均衡型', color: '#ffd23e', accent: '#4f9bff',
       primary: 'buster', primaryName: 'BUSTER', dash: 'slide', dashSpeed: 3.2, dashTime: 34, dashLow: true,
-      runSpeed: 1.6, jumpV: -5.65, doubleJumpV: -5.3, airJumps: 1, charge1: 32, charge2: 72,
-      saber: false, hover: false, jetMax: 0, slam: false, airDash: false, armor: false,
+      runSpeed: 1.6, jumpV: -5.65, doubleJumpV: -5.3, airJumps: 1, bigJumpV: -6.75, charge1: 32, charge2: 72,
+      saber: false, hover: false, jetMax: 0, slam: false, airDash: true, airDashSpeed: 3.6, airDashTime: 14, armor: false,
       tagline: '经典洛克炮 · 三段蓄力 · 滑铲',
       stats: { 速度: 3, 攻击: 3, 防御: 3, 机动: 3 },
-      skills: ['二段跳：空中再按 V 追加跳跃', '蓄力洛克炮：长按 C 蓄力，松开射出', '滑铲/冲刺：空格 或 ↓+V，可穿矮道', '可使用全部 8 种首领武器']
+      skills: ['V 二段跳 · 空格 冲刺 · 冲刺后大跳', '蓄力洛克炮：长按 C 蓄力，松开射出', '地面滑铲：↓+V 或 空格（可穿矮道）', '可使用全部 8 种首领武器']
     },
     zero: {
       id: 'zero', name: 'ZERO', cn: '杰洛', role: '强攻型', color: '#8dff6a', accent: '#ff5a5a',
       primary: 'saber', primaryName: 'Z-SABER', dash: 'dash', dashSpeed: 4.0, dashTime: 24, dashLow: false,
-      runSpeed: 1.7, jumpV: -5.65, doubleJumpV: -5.35, airJumps: 1, charge1: 38, charge2: 0,
-      saber: true, hover: false, jetMax: 0, slam: false, airDash: true, airDashSpeed: 3.5, airDashTime: 12, armor: false,
+      runSpeed: 1.7, jumpV: -5.65, doubleJumpV: -5.35, airJumps: 1, bigJumpV: -6.65, charge1: 38, charge2: 0,
+      saber: true, hover: false, jetMax: 0, slam: false, airDash: true, airDashSpeed: 3.6, airDashTime: 13, armor: false,
       tagline: '光刃斩击 · 近战消弹 · 高速冲刺',
       stats: { 速度: 4, 攻击: 5, 防御: 2, 机动: 4 },
-      skills: ['二段跳：空中再按 V 追加跳跃', '光刃斩：C 近战斩击（3 伤害，可消弹）', '蓄力光刃波：长按 C 蓄力，松开射出', '冲刺：空格 或 ↓+V，空中可冲刺一次']
+      skills: ['V 二段跳 · 空格 冲刺 · 冲刺后大跳', '光刃斩：C 近战斩击（3 伤害，可消弹）', '蓄力光刃波：长按 C 蓄力，松开射出', '地面冲刺：↓+V 或 空格（高速带残影）']
     },
     jet: {
       id: 'jet', name: 'JET ARMOR', cn: '飞行装甲', role: '机动型', color: '#6fe4ff', accent: '#56c8ff',
       primary: 'buster', primaryName: 'JET BUSTER', dash: 'slide', dashSpeed: 3.3, dashTime: 34, dashLow: true,
-      runSpeed: 1.65, jumpV: -5.7, doubleJumpV: -4.9, airJumps: 1, charge1: 28, charge2: 62,
-      saber: false, hover: true, jetMax: 70, slam: false, airDash: true, airDashSpeed: 3.6, airDashTime: 18, armor: false,
+      runSpeed: 1.65, jumpV: -5.7, doubleJumpV: -4.9, airJumps: 1, bigJumpV: -6.6, charge1: 28, charge2: 62,
+      saber: false, hover: true, jetMax: 70, slam: false, airDash: true, airDashSpeed: 3.7, airDashTime: 18, armor: false,
       tagline: '喷射悬浮 · 空中冲刺 · 蓄力射击',
       stats: { 速度: 3, 攻击: 3, 防御: 2, 机动: 5 },
-      skills: ['二段跳：空中再按 V，喷射器点火', '喷射悬浮：空中长按 V 缓降（耗燃料）', '空中冲刺：空格 或 空中 ↓+V（每次腾空一次）', '蓄力洛克炮与全部 8 种首领武器']
+      skills: ['V 二段跳 · 空格 冲刺 · 冲刺后大跳', '喷射悬浮：空中长按 V 缓降（耗燃料）', '地面滑铲：↓+V 或 空格', '空中冲刺 空格（每次腾空一次）']
     },
     super: {
       id: 'super', name: 'SUPER ARMOR', cn: '超级装甲', role: '重装型', color: '#ffb347', accent: '#ffd23e',
       primary: 'buster', primaryName: 'SUPER BUSTER', dash: 'slide', dashSpeed: 2.9, dashTime: 28, dashLow: true,
-      runSpeed: 1.52, jumpV: -5.5, doubleJumpV: -5.2, airJumps: 1, charge1: 26, charge2: 58,
-      saber: false, hover: false, jetMax: 0, slam: true, airDash: false, armor: true,
+      runSpeed: 1.52, jumpV: -5.5, doubleJumpV: -5.2, airJumps: 1, bigJumpV: -6.85, charge1: 26, charge2: 58,
+      saber: false, hover: false, jetMax: 0, slam: true, airDash: true, airDashSpeed: 3.3, airDashTime: 13, armor: true,
       tagline: '霸体减伤 · 空中砸地 · 快速蓄力',
       stats: { 速度: 2, 攻击: 4, 防御: 5, 机动: 2 },
-      skills: ['二段跳：空中再按 V 追加跳跃', '超级霸体：受伤 -1 且不会被打退', '空中砸地：空格 或 空中 ↓+V 落地冲击波', '蓄力更快，可使用全部 8 种首领武器']
+      skills: ['V 二段跳 · 空格 冲刺 · 冲刺后大跳', '超级霸体：受伤 -1 且不会被打退', '空中砸地：空中 ↓+V 落地冲击波', '地面滑铲：↓+V 或 空格']
     }
   };
   const CHAR_ORDER = RM.CHAR_ORDER = ['rock', 'zero', 'jet', 'super'];
@@ -74,6 +74,7 @@
       this.jetFuel = 0; this.jetActive = false; this.djFlash = 0;
       this.slashT = 0; this.slashCD = 0; this.slashAlt = 0; this.slashHit = null;
       this.slamHit = null; this.slamT = 0; this.airDashT = 0; this.hurtT = 0;
+      this.djBuffer = 0; this.jumpBoostT = 0; this.bigFlash = 0;
       this.applyCharacter(game.charId || 'rock');
     }
 
@@ -86,6 +87,7 @@
       this.jetFuel = def.jetMax || 0; this.jetActive = false; this.djFlash = 0;
       this.slashT = 0; this.slashCD = 0; this.slashAlt = 0; this.slashHit = null;
       this.slamHit = null; this.slamT = 0; this.airDashT = 0;
+      this.djBuffer = 0; this.jumpBoostT = 0; this.bigFlash = 0;
       this.state = 'normal';
       this.chargeT = 0; this.chargeLevel = 0;
     }
@@ -101,6 +103,7 @@
       this.airJumpsLeft = this.char.airJumps; this.airDashLeft = this.char.airDash ? 1 : 0; this.slamLeft = this.char.slam ? 1 : 0;
       this.jetFuel = this.char.jetMax || 0; this.jetActive = false; this.djFlash = 0;
       this.slashT = 0; this.slashCD = 0; this.slashAlt = 0; this.slashHit = null; this.slamHit = null;
+      this.djBuffer = 0; this.jumpBoostT = 0; this.bigFlash = 0;
     }
 
     refillAll() {
@@ -152,6 +155,9 @@
       if (this.slashCD > 0) this.slashCD--;
       if (this.slashT > 0) this.slashT--;
       if (this.djFlash > 0) this.djFlash--;
+      if (this.djBuffer > 0) this.djBuffer--;
+      if (this.jumpBoostT > 0) this.jumpBoostT--;
+      if (this.bigFlash > 0) this.bigFlash--;
       if (this.barrierT > 0) { this.barrierT--; this.barrierAngle += 0.065; this.barrierTick++; }
       this.animT++;
       const c = this.char;
@@ -194,17 +200,16 @@
         this.startSlide(game);
         return;
       }
-      // 冲刺键（空格）：地面 → 滑铲 / 零式冲刺；空中 → 空中冲刺 / 砸地（视角色）
+      // 冲刺键（空格）：地面 → 滑铲 / 零式冲刺；腾空后按空格 → 空中冲刺（全员可用，每次腾空一次）
       if (dashPressed) {
         if (this.onGround) { this.startSlide(game); return; }
         if (c.airDash && this.airDashLeft > 0) { this.startAirDash(game); return; }
-        if (c.slam && this.slamLeft > 0) { this.startSlam(game); return; }
       }
 
-      // 冲刺键（空格）：地面滑铲/冲刺，空中特技；↓ + V 同样可触发
+      // 空中 ↓+V：超级装甲 → 砸地；其余角色 → 空中冲刺
       if (jumpPressed && down && !this.onGround && this.state === 'normal' && !dropThrough) {
-        if (c.airDash && this.airDashLeft > 0) { this.startAirDash(game); return; }
         if (c.slam && this.slamLeft > 0) { this.startSlam(game); return; }
+        if (c.airDash && this.airDashLeft > 0) { this.startAirDash(game); return; }
       }
 
       // 进入梯子：按上（重叠或在梯顶）；按下（站在梯子顶端，或空中抓梯）
@@ -215,13 +220,15 @@
         if (this.tryEnterLadder(game, up, down)) return;
       }
 
-      // 水平移动
+      // 水平移动（大跳后短暂加速 1.5 倍）
       const move = (right ? 1 : 0) - (left ? 1 : 0);
-      this.vx = move * c.runSpeed;
-      if (move !== 0) this.dir = move;
+      const boosted = this.jumpBoostT > 0 && !this.onGround;
+      if (move !== 0) { this.dir = move; this.vx = move * c.runSpeed * (boosted ? 1.5 : 1); }
+      else this.vx = boosted ? this.dir * c.runSpeed * 1.15 : 0;
 
-      // 跳跃 / 二段跳
+      // 跳跃 / 二段跳 / 冲刺后的大跳
       if (jumpPressed && !dropThrough) {
+        if (this.djBuffer > 0) { this.startBigJump(game); return; }
         if (this.onGround) {
           this.vy = c.jumpV; this.onGround = false; this.jumpCut = false;
           this.airJumpsLeft = c.airJumps; this.airDashLeft = c.airDash ? 1 : 0; this.slamLeft = c.slam ? 1 : 0;
@@ -257,7 +264,7 @@
         if (!wasGround && fallSpeed > 3.4) { game.dust(this.x + this.w / 2, this.y + this.h, 3); game.sfx('land'); }
         this.vy = 0;
         this.airJumpsLeft = c.airJumps; this.airDashLeft = c.airDash ? 1 : 0; this.slamLeft = c.slam ? 1 : 0;
-        this.jetActive = false;
+        this.jetActive = false; this.jumpBoostT = 0;
       }
       if (r.hitY && this.vy < 0) this.vy = 0;
       if (c.hover && this.onGround) this.jetFuel = Math.min(c.jetMax, this.jetFuel + 2.2);
@@ -415,6 +422,8 @@
     }
     updateSlide(game, inp) {
       const c = this.char;
+      // 冲刺中按 V → 大跳
+      if (inp.pressed('jump')) { this.startBigJump(game); return; }
       this.slideT--;
       this.vx = this.dir * c.dashSpeed;
       this.vy = Math.min(this.vy + GRAV, MAX_FALL);
@@ -427,11 +436,11 @@
       if (r.hitX || !this.onGround || this.slideT <= 0) this.tryStand(game);
     }
     tryStand(game) {
-      // 零式冲刺为正常高度，无需起身空间
-      if (this.h === PH) { this.state = 'normal'; this.vx = 0; this.slideT = 0; return; }
+      // 冲刺结束：留 9 帧大跳缓冲窗口（冲刺刚结束按 V 仍可大跳）
+      if (this.h === PH) { this.state = 'normal'; this.vx = 0; this.slideT = 0; this.djBuffer = 9; return; }
       // 头顶有空间才能起身
       if (!game.solidInRect(this.x + 1, this.y - (PH - SH), this.w - 2, PH)) {
-        this.y -= (PH - SH); this.h = PH; this.state = 'normal'; this.vx = 0; this.slideT = 0;
+        this.y -= (PH - SH); this.h = PH; this.state = 'normal'; this.vx = 0; this.slideT = 0; this.djBuffer = 9;
       } else {
         this.slideT = 2; // 低矮空间里继续滑行
       }
@@ -449,6 +458,8 @@
     }
     updateAirDash(game, inp) {
       const c = this.char;
+      // 空中冲刺中按 V → 大跳
+      if (inp.pressed('jump')) { this.startBigJump(game); return; }
       this.airDashT--; this.jetActive = c.id === 'jet';
       this.vx = this.dir * c.airDashSpeed;
       const r = game.moveBody(this, this.vx, 0, { noPlat: true });
@@ -460,7 +471,36 @@
       if (this.y > 246) { game.killPlayer('pit'); return; }
       if (r.hitX || this.airDashT <= 0) {
         this.state = 'normal'; this.vx = this.dir * c.runSpeed * 0.6; this.vy = -0.4; this.onGround = false; this.jetActive = false;
+        this.djBuffer = 9;   // 冲刺刚结束的短暂窗口内按 V 仍可大跳
       }
+    }
+
+    // ==================== 大跳（冲刺中 / 冲刺刚结束按 V）====================
+    startBigJump(game) {
+      const c = this.char;
+      // 从低姿滑铲中起跳：先恢复站姿
+      if (this.state === 'slide' && this.h === SH) {
+        if (game.solidInRect(this.x + 1, this.y - (PH - SH), this.w - 2, PH)) { this.djBuffer = 0; return; }
+        this.y -= (PH - SH); this.h = PH;
+      }
+      const fromGround = this.onGround;
+      this.state = 'normal'; this.h = PH;
+      this.djBuffer = 0; this.jumpBoostT = 26; this.bigFlash = 14;
+      this.vy = c.bigJumpV || -6.75; this.jumpCut = true; this.onGround = false; // 大跳固定满高度，不被松键截断
+      if (fromGround) {
+        this.airJumpsLeft = c.airJumps; this.airDashLeft = c.airDash ? 1 : 0; this.slamLeft = c.slam ? 1 : 0;
+      }
+      this.chargeT = 0; this.chargeLevel = 0; this.slashT = 0; this.jetActive = false;
+      const col = c.id === 'zero' ? '#ff8a6a' : c.id === 'jet' ? '#7fe8ff' : c.id === 'super' ? '#ffb347' : '#9fe8ff';
+      game.sfx('bigjump');
+      RM.Particles.spawn(game, { x: this.x + this.w / 2, y: this.y + this.h, vx: 0, vy: 0, life: 14, max: 14, color: col, size: 24, shape: 'ring' });
+      RM.Particles.spawn(game, { x: this.x + this.w / 2, y: this.y + this.h, vx: 0, vy: 0, life: 12, max: 12, color: '#ffffff', size: 16, shape: 'ring' });
+      for (let i = 0; i < 8; i++) {
+        RM.Particles.spawn(game, { x: this.x + this.w / 2 + (Math.random() - 0.5) * 10, y: this.y + this.h - 2, vx: (Math.random() - 0.5) * 2.2 - this.dir * 0.6, vy: 0.6 + Math.random() * 1.4, life: 13, max: 13, color: i % 2 ? col : '#ffffff', size: 2, shape: 'circle' });
+      }
+      game.dust(this.x + this.w / 2, this.y + this.h, 4);
+      game.shake(2, 5);
+      game.addFloat(this.x + this.w / 2, this.y - 8, '大跳!', '#ffe36a');
     }
 
     // 空中砸地（超级装甲）

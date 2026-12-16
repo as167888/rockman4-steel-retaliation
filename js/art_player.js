@@ -602,6 +602,35 @@
     drawBody(ctx, this, null);
     ctx.restore();
 
+    // 空中冲刺速度线
+    if (this.state === 'airdash') {
+      const col = S.id === 'jet' ? '#7fe8ff' : S.id === 'zero' ? '#ff8a6a' : S.id === 'super' ? '#ffb347' : '#9fe8ff';
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 4; i++) {
+        const off = ((this.animT * 3 + i * 5) % 14);
+        D.fillRR(ctx, ox - this.dir * (13 + off), oy - 19 + i * 4.8, 10, 1.5, 0.75, RM.rgba(col, 0.5 - i * 0.08));
+      }
+      ctx.restore();
+    }
+    // 大跳：加速气流与光环
+    if (this.jumpBoostT > 0 || this.bigFlash > 0) {
+      const col = S.id === 'zero' ? '#ff8a6a' : S.id === 'jet' ? '#7fe8ff' : S.id === 'super' ? '#ffb347' : '#9fe8ff';
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      if (this.bigFlash > 0) {
+        const k = this.bigFlash / 14;
+        ctx.globalAlpha = 0.65 * k;
+        D.ell(ctx, ox, oy - 10, 10 + (1 - k) * 10, 18 + (1 - k) * 6); ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+      if (this.jumpBoostT > 0) {
+        const a = Math.min(1, this.jumpBoostT / 10);
+        D.glow(ctx, ox, oy - 2, 16, col, 0.4 * a);
+        for (let i = 0; i < 4; i++) {
+          const sx = ox - this.dir * (8 + i * 5 + ((this.animT * 4 + i * 7) % 10));
+          D.fillRR(ctx, sx, oy - 6 - i * 4.6, 9 - i * 1.2, 1.5, 0.75, RM.rgba(i % 2 ? '#ffffff' : col, 0.42 * a));
+        }
+      }
+      ctx.restore();
+    }
     // 双跳 / 喷射喷射火花
     if (this.djFlash > 0 && this.char) {
       const col = this.char.id === 'jet' ? '#ffb347' : this.char.id === 'zero' ? '#ff7a6a' : this.char.id === 'super' ? '#ffb347' : '#9fe8ff';

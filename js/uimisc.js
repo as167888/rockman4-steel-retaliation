@@ -48,7 +48,7 @@
     // 小提示
     const tip = '小提示：选关界面会直接显示每个首领的弱点武器';
     T.draw(ctx, tip, 128, y + 116, { size: 7.2, weight: 700, color: '#8fb2e6', align: 'center' });
-    T.draw(ctx, 'Q / E 切换武器 · 长按 C 蓄力 · 空格 冲刺', 128, y + 126, { size: 7.2, weight: 700, color: '#6f8fc4', align: 'center' });
+    T.draw(ctx, '空格 冲刺 · 冲刺中/后按 V 大跳 · 长按 C 蓄力', 128, y + 126, { size: 7.2, weight: 700, color: '#6f8fc4', align: 'center' });
   };
 
   // ==================== 武器获得 ====================

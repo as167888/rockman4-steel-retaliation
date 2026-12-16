@@ -106,6 +106,7 @@
       case 'saber': noise(t, 0.12, 0.2, B, 'bandpass', 2800, 700); osc('p25', 1250, t, 0.11, 0.2, B, 420); osc('p50', 880, t + 0.02, 0.09, 0.12, B, 280); break;
       case 'saberwave': noise(t, 0.22, 0.2, B, 'bandpass', 700, 2800); osc('p25', 300, t, 0.22, 0.2, B, 1400); break;
       case 'slam': noise(t, 0.42, 0.36, B, 'lowpass', 1500, 90); osc('p50', 130, t, 0.35, 0.3, B, 38); break;
+      case 'bigjump': noise(t, 0.22, 0.2, B, 'bandpass', 500, 2300); osc('p25', 420, t, 0.18, 0.2, B, 1100); osc('p50', 880, t + 0.06, 0.16, 0.14, B, 1560); break;
       case 'land': noise(t, 0.045, 0.16, B, 'lowpass', 420, 200); break;
       case 'slide': noise(t, 0.2, 0.16, B, 'bandpass', 1500, 500); break;
       case 'hurt':

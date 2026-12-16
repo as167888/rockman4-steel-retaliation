@@ -307,11 +307,65 @@ test('double-jump', `
   T.release('jump'); T.sim(g, 2, T.safe(g)); T.press('jump'); T.sim(g, 2, T.safe(g)); r.airJumpsAfterThird = p.airJumpsLeft;
   T.release('jump'); T.sim(g, 70, T.safe(g));
   r.landed = [p.onGround, +p.y.toFixed(1), p.airJumpsLeft];
-  // 空中下+跳对洛克人来说等同二段跳
+  // 空中 下+跳 对洛克人来说等同空中冲刺
   T.press('jump'); T.sim(g, 6, T.safe(g)); T.release('jump'); T.sim(g, 2, T.safe(g));
   T.press('down'); T.press('jump'); T.sim(g, 2, T.safe(g)); T.release('jump');
-  r.downDoubleState = [p.state, p.airJumpsLeft];
+  r.downDashState = [p.state, p.airDashLeft];
   T.release('down'); T.sim(g, 70, T.safe(g));
+  return r;
+`);
+
+test('air-dash-big-jump', `
+  g.charId='rock'; g.lives=3; g.startStage(RM.Stages.STAGES[0]); g.introT=0; T.clearInput(); T.sim(g,4);
+  const p=g.player; g.enemies=[]; g.pickups=[]; g.cam.x=0; T.clearInput();
+  const resetGround=(x)=>{ p.x=x; p.y=186; p.vx=0; p.vy=0; p.h=22; p.w=12; p.onGround=true; p.state='normal'; p.djBuffer=0; p.jumpBoostT=0; p.dir=1; T.sim(g,2,T.safe(g)); };
+  const r={};
+  resetGround(34);
+  // 起跳 → 空中按空格冲刺
+  T.press('jump'); T.sim(g,6,T.safe(g)); T.release('jump'); T.sim(g,1,T.safe(g));
+  r.airDashLeftBefore = p.airDashLeft;
+  T.press('dash'); T.sim(g,1,T.safe(g)); T.release('dash');
+  r.dash = [p.state, +p.vx.toFixed(1), p.airDashLeft];
+  T.sim(g,4,T.safe(g));
+  // 冲刺中按 V → 大跳
+  T.press('jump'); T.sim(g,1,T.safe(g)); T.release('jump');
+  r.bigJump = [p.state, +p.vy.toFixed(2), p.jumpBoostT>0, p.bigFlash>0, p.onGround];
+  const y0=p.y; let minY=p.y; T.press('right');
+  T.sim(g,6,T.safe(g)); r.boostVx = +p.vx.toFixed(2);
+  T.sim(g,22, ()=>{ T.safe(g)(); if(p.y<minY) minY=p.y; });
+  r.rise = +(y0-minY).toFixed(1);
+  T.release('right'); T.sim(g,80,T.safe(g));
+  r.landed = [p.onGround, +p.y.toFixed(1), p.airDashLeft];
+  // 地面滑铲中按 V → 大跳
+  resetGround(34);
+  T.press('dash'); T.sim(g,1,T.safe(g)); T.release('dash');
+  r.groundDash = [p.state, p.h];
+  T.sim(g,5,T.safe(g));
+  T.press('jump'); T.sim(g,1,T.safe(g)); T.release('jump');
+  r.groundBig = [p.state, p.h, +p.vy.toFixed(2), p.onGround];
+  let min2=p.y; T.sim(g,20, ()=>{ T.safe(g)(); if(p.y<min2) min2=p.y; });
+  r.groundRise = +(186-min2).toFixed(1);
+  T.sim(g,70,T.safe(g));
+  r.groundLanded = [p.onGround, +p.y.toFixed(1)];
+  // 冲刺自然结束后的短暂窗口按 V → 大跳
+  resetGround(34);
+  T.press('dash'); T.sim(g,1,T.safe(g)); T.release('dash');
+  T.sim(g,36,T.safe(g));
+  r.afterSlide = [p.state, p.onGround, p.djBuffer>0];
+  T.press('jump'); T.sim(g,1,T.safe(g)); T.release('jump');
+  r.bufferBig = [p.state, +p.vy.toFixed(2), p.jumpBoostT>0];
+  T.sim(g,80,T.safe(g));
+  // 超级装甲：空格 = 空中冲刺，↓+V = 砸地
+  g.charId='super'; p.applyCharacter('super'); p.reset(34,186); T.sim(g,2,T.safe(g));
+  T.press('jump'); T.sim(g,6,T.safe(g)); T.release('jump'); T.sim(g,1,T.safe(g));
+  T.press('dash'); T.sim(g,1,T.safe(g)); T.release('dash'); r.superSpace = [p.state, p.airDashLeft];
+  T.sim(g, 60, T.safe(g));
+  p.x=34; p.y=186; p.vx=0; p.vy=0; p.h=22; p.onGround=true; p.state='normal'; p.djBuffer=0; T.sim(g,2,T.safe(g));
+  T.press('jump'); T.sim(g,6,T.safe(g)); T.release('jump'); T.sim(g,1,T.safe(g));
+  T.press('down'); T.press('jump'); T.sim(g,1,T.safe(g)); T.release('jump'); T.release('down');
+  r.superSlam = [p.state];
+  let guard=0; while(p.state==='slam' && guard++<40) T.sim(g,1,T.safe(g));
+  r.superSlamEnd = [p.state, p.onGround];
   return r;
 `);
 

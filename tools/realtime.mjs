@@ -47,6 +47,17 @@ await tap('KeyQ'); await sleep(80);
 log('weapon after Q:', await page.evaluate('__RM_GAME.player.weapon'));
 await tap('KeyE'); await sleep(80);
 log('weapon after E:', await page.evaluate('__RM_GAME.player.weapon'));
+// 跳跃 → 空格空中冲刺 → V 大跳
+await page.evaluate('(() => { const g = __RM_GAME, p = g.player; p.x = 60; p.y = 186; p.vx = 0; p.vy = 0; p.onGround = true; p.state = "normal"; p.djBuffer = 0; g.cam.x = 0; })()');
+await sleep(120);
+await key('KeyV', true); await sleep(140); await key('KeyV', false); await sleep(20);
+await key('Space', true); await sleep(40); await key('Space', false); await sleep(70);
+const ad = await page.evaluate('[__RM_GAME.player.state, +__RM_GAME.player.vx.toFixed(1)]');
+await key('KeyV', true); await sleep(60);
+const bj = await page.evaluate('[__RM_GAME.player.state, +__RM_GAME.player.vy.toFixed(2), __RM_GAME.player.jumpBoostT > 0]');
+await key('KeyV', false);
+log('air dash:', JSON.stringify(ad), 'big jump:', JSON.stringify(bj));
+await sleep(750);
 // 暂停 & 恢复
 await tap('Enter'); await sleep(150); log('pause:', await st());
 await key('KeyV', true); await sleep(120); await key('KeyV', false); await sleep(150); log('resume:', await st());
