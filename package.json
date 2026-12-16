@@ -1,0 +1,11 @@
+{
+  "name": "rockman4-steel-retaliation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "洛克人4 · 钢之反击 — 仿《洛克人4》同人横版动作游戏（HTML5 Canvas 高清矢量 + WebAudio，无外部素材）",
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "realtime": "node tools/realtime.mjs",
+    "shots": "node tools/gallery.mjs all"
+  }
+}

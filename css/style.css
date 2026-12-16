@@ -1,0 +1,115 @@
+:root {
+  --bg: #070910;
+  --panel: #10131f;
+  --line: #2a3048;
+  --text: #d8e0ff;
+  --dim: #7f89b3;
+  --accent: #59c8ff;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #16213c 0%, transparent 60%),
+    radial-gradient(800px 500px at 90% 110%, #1d1430 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px;
+}
+#frame {
+  position: relative;
+  line-height: 0;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px #1f2740,
+    0 0 0 6px #0b0e18,
+    0 22px 70px rgba(0, 0, 0, .7),
+    0 0 110px rgba(45, 140, 255, .26),
+    0 0 30px rgba(255, 200, 90, .10);
+  background: #000;
+  overflow: hidden;
+}
+#screen {
+  display: block;
+  width: 768px;
+  height: 720px;
+  background: #04060f;
+  touch-action: none;
+}
+#crt {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(125deg, rgba(255,255,255,.045) 0%, transparent 28%, transparent 72%, rgba(255,255,255,.025) 100%),
+    radial-gradient(120% 100% at 50% 50%, transparent 66%, rgba(2,4,12,.38) 100%);
+  opacity: 1;
+}
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--dim);
+  max-width: min(96vw, 1000px);
+  text-align: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#hint { line-height: 1.5; }
+#btn-sound {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#btn-sound:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- 触屏控制 ---------- */
+#touch { display: none; }
+@media (pointer: coarse), (max-width: 760px) {
+  #touch {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: min(98vw, 780px);
+    gap: 8px;
+    padding: 0 4px 4px;
+  }
+  #bar #hint { display: none; }
+  .pad { display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
+  .pad-left { width: 168px; justify-content: center; }
+  .pad-right { width: 190px; justify-content: flex-end; align-items: flex-end; }
+  .tbtn {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid #3a466e; background: rgba(24, 32, 58, .78); color: #cfe0ff;
+    font-size: 16px; font-weight: 700; touch-action: none;
+    box-shadow: 0 3px 0 rgba(0,0,0,.4);
+  }
+  .tbtn:active, .tbtn.on { background: #2b4a86; border-color: var(--accent); transform: translateY(2px); box-shadow: none; }
+  .tbtn.small { width: 44px; height: 36px; border-radius: 10px; font-size: 13px; }
+  .tbtn.wide { width: 96px; height: 34px; border-radius: 10px; font-size: 12px; }
+  .tbtn.act-a { width: 62px; height: 62px; background: rgba(58, 40, 96, .85); }
+  .tbtn.act-b { width: 62px; height: 62px; background: rgba(96, 40, 50, .85); }
+}
+@media (max-height: 560px) {
+  #bar { display: none; }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>洛克人4 · 钢之反击 — 横版动作游戏（同人复刻）</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="frame">
+    <canvas id="screen" width="1024" height="960" aria-label="洛克人4 同人游戏画面"></canvas>
+    <div id="crt"></div>
+  </div>
+
+  <!-- 触屏虚拟按键（仅触屏设备显示） -->
+  <div id="touch" aria-hidden="true">
+    <div class="pad pad-left">
+      <button class="tbtn" data-act="up">▲</button>
+      <button class="tbtn" data-act="left">◀</button>
+      <button class="tbtn" data-act="down">▼</button>
+      <button class="tbtn" data-act="right">▶</button>
+    </div>
+    <div class="pad pad-right">
+      <button class="tbtn small" data-act="prev">Q</button>
+      <button class="tbtn small" data-act="next">E</button>
+      <button class="tbtn act-b" data-act="shoot">射击</button>
+      <button class="tbtn act-a" data-act="jump">跳</button>
+      <button class="tbtn small wide" data-act="start">开始/暂停</button>
+    </div>
+  </div>
+
+  <div id="bar">
+    <span id="hint">方向键/WASD 移动 · V 跳跃/二段跳 · C 攻击（长按蓄力） · 地面 ↓+V 滑铲/冲刺 · 空中 ↓+V 特技 · Q/E 武器 · T 角色 · Enter 暂停 · M 静音</span>
+    <button id="btn-sound" type="button">🔊 声音：开</button>
+  </div>
+</div>
+
+<!-- 经典脚本加载，双击 index.html（file://）即可直接运行 -->
+<script src="js/util.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/text.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/backdrops.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/player.js"></script>
+<script src="js/art_player.js"></script>
+<script src="js/art_entities.js"></script>
+<script src="js/art_enemies.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/bosses2.js"></script>
+<script src="js/art_bosses1.js"></script>
+<script src="js/art_bosses2.js"></script>
+<script src="js/game.js"></script>
+<script src="js/uiworld.js"></script>
+<script src="js/uiscreens.js"></script>
+<script src="js/uimisc.js"></script>
+</body>
+</html>
