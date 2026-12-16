@@ -20,7 +20,7 @@
       saber: false, hover: false, jetMax: 0, slam: false, airDash: false, armor: false,
       tagline: '经典洛克炮 · 三段蓄力 · 滑铲',
       stats: { 速度: 3, 攻击: 3, 防御: 3, 机动: 3 },
-      skills: ['二段跳：空中再按 V 追加跳跃', '蓄力洛克炮：长按 C 蓄力，松开射出', '滑铲：↓ + V，可穿过低矮通道', '可使用全部 8 种首领武器']
+      skills: ['二段跳：空中再按 V 追加跳跃', '蓄力洛克炮：长按 C 蓄力，松开射出', '滑铲/冲刺：空格 或 ↓+V，可穿矮道', '可使用全部 8 种首领武器']
     },
     zero: {
       id: 'zero', name: 'ZERO', cn: '杰洛', role: '强攻型', color: '#8dff6a', accent: '#ff5a5a',
@@ -29,7 +29,7 @@
       saber: true, hover: false, jetMax: 0, slam: false, airDash: true, airDashSpeed: 3.5, airDashTime: 12, armor: false,
       tagline: '光刃斩击 · 近战消弹 · 高速冲刺',
       stats: { 速度: 4, 攻击: 5, 防御: 2, 机动: 4 },
-      skills: ['二段跳：空中再按 V 追加跳跃', '光刃斩：C 近战斩击（3 伤害，可消弹）', '蓄力光刃波：长按 C 蓄力，松开射出', '冲刺：↓ + V 高速突进（空中可冲刺一次）']
+      skills: ['二段跳：空中再按 V 追加跳跃', '光刃斩：C 近战斩击（3 伤害，可消弹）', '蓄力光刃波：长按 C 蓄力，松开射出', '冲刺：空格 或 ↓+V，空中可冲刺一次']
     },
     jet: {
       id: 'jet', name: 'JET ARMOR', cn: '飞行装甲', role: '机动型', color: '#6fe4ff', accent: '#56c8ff',
@@ -38,7 +38,7 @@
       saber: false, hover: true, jetMax: 70, slam: false, airDash: true, airDashSpeed: 3.6, airDashTime: 18, armor: false,
       tagline: '喷射悬浮 · 空中冲刺 · 蓄力射击',
       stats: { 速度: 3, 攻击: 3, 防御: 2, 机动: 5 },
-      skills: ['二段跳：空中再按 V，喷射器点火', '喷射悬浮：空中长按 V 缓降（耗燃料）', '空中冲刺：空中 ↓ + V，每次腾空一次', '蓄力洛克炮与全部 8 种首领武器']
+      skills: ['二段跳：空中再按 V，喷射器点火', '喷射悬浮：空中长按 V 缓降（耗燃料）', '空中冲刺：空格 或 空中 ↓+V（每次腾空一次）', '蓄力洛克炮与全部 8 种首领武器']
     },
     super: {
       id: 'super', name: 'SUPER ARMOR', cn: '超级装甲', role: '重装型', color: '#ffb347', accent: '#ffd23e',
@@ -47,7 +47,7 @@
       saber: false, hover: false, jetMax: 0, slam: true, airDash: false, armor: true,
       tagline: '霸体减伤 · 空中砸地 · 快速蓄力',
       stats: { 速度: 2, 攻击: 4, 防御: 5, 机动: 2 },
-      skills: ['二段跳：空中再按 V 追加跳跃', '超级霸体：受伤 -1 且不会被打退', '空中砸地：空中 ↓ + V 落地冲击波', '蓄力更快，可使用全部 8 种首领武器']
+      skills: ['二段跳：空中再按 V 追加跳跃', '超级霸体：受伤 -1 且不会被打退', '空中砸地：空格 或 空中 ↓+V 落地冲击波', '蓄力更快，可使用全部 8 种首领武器']
     }
   };
   const CHAR_ORDER = RM.CHAR_ORDER = ['rock', 'zero', 'jet', 'super'];
@@ -159,6 +159,7 @@
       const left = inp.down('left'), right = inp.down('right'), up = inp.down('up'), down = inp.down('down');
       const jumpPressed = inp.pressed('jump'), jumpHeld = inp.down('jump');
       const shootPressed = inp.pressed('shoot'), shootHeld = inp.down('shoot');
+      const dashPressed = inp.pressed('dash');
 
       // 受击硬直（被击退，失去控制）
       if (this.hurtT > 0) {
@@ -193,8 +194,14 @@
         this.startSlide(game);
         return;
       }
+      // 冲刺键（空格）：地面 → 滑铲 / 零式冲刺；空中 → 空中冲刺 / 砸地（视角色）
+      if (dashPressed) {
+        if (this.onGround) { this.startSlide(game); return; }
+        if (c.airDash && this.airDashLeft > 0) { this.startAirDash(game); return; }
+        if (c.slam && this.slamLeft > 0) { this.startSlam(game); return; }
+      }
 
-      // 空中特技：↓ + V（杰洛 / 飞行装甲 → 空中冲刺；超级装甲 → 砸地）
+      // 冲刺键（空格）：地面滑铲/冲刺，空中特技；↓ + V 同样可触发
       if (jumpPressed && down && !this.onGround && this.state === 'normal' && !dropThrough) {
         if (c.airDash && this.airDashLeft > 0) { this.startAirDash(game); return; }
         if (c.slam && this.slamLeft > 0) { this.startSlam(game); return; }

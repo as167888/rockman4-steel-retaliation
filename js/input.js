@@ -12,7 +12,8 @@
     KeyC: 'shoot', KeyJ: 'shoot', KeyZ: 'shoot',
     KeyQ: 'prev', KeyE: 'next',
     KeyT: 'char', KeyM: 'mute',
-    Enter: 'start', Space: 'confirm', NumpadEnter: 'start',
+    Enter: 'start', NumpadEnter: 'start',
+    Space: 'dash',
     Escape: 'pause', KeyP: 'pause',
     KeyR: 'reset',
     Digit1: 'slot1', Digit2: 'slot2', Digit3: 'slot3', Digit4: 'slot4',
@@ -68,8 +69,8 @@
     if (b(4)) padNow.prev = true;          // LB
     if (b(5)) padNow.next = true;          // RB
     if (b(9)) padNow.start = true;         // Start
-    if (b(8)) padNow.start = true;         // Select 也可开始
-    if (b(1)) padNow.pause = true;         // B 返回/暂停
+    if (b(8)) padNow.pause = true;         // View/Select：返回
+    if (b(1)) padNow.dash = true;          // B：冲刺
   }
 
   const Input = RM.Input = {

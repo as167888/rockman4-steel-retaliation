@@ -37,9 +37,10 @@
     D.glow(ctx, 128 - tw / 2 + 8, y + 49.5, 5, wc, 0.7); D.fillEll(ctx, 128 - tw / 2 + 8, y + 49.5, 1.8, 1.8, wc);
     T.draw(ctx, txt, 128 + 4, y + 49.9, { size: 8, weight: 800, color: '#e8f4ff', align: 'center', spacing: 0.4, shadow: false });
     // 按键提示
-    let kx = 46;
+    let kx = 44;
     kx += keycap(ctx, kx, y + 68, 'ENTER', 26) + 4;
-    kx += keycap(ctx, kx, y + 68, '空格', 16, { kind: 'sans' }) + 5;
+    kx += keycap(ctx, kx, y + 68, 'C', 11, { kind: 'mono' }) + 2;
+    kx += keycap(ctx, kx, y + 68, 'V', 11, { kind: 'mono' }) + 5;
     T.draw(ctx, '继续游戏', kx, y + 74, { size: 8, weight: 700, color: '#d6e8ff' });
     kx = 46;
     kx += keycap(ctx, kx, y + 88, 'ESC', 18, { c0: '#6b3140', c1: '#3a1824', border: 'rgba(255,160,170,0.6)' }) + 5;
@@ -47,7 +48,7 @@
     // 小提示
     const tip = '小提示：选关界面会直接显示每个首领的弱点武器';
     T.draw(ctx, tip, 128, y + 116, { size: 7.2, weight: 700, color: '#8fb2e6', align: 'center' });
-    T.draw(ctx, 'Q / E 切换武器  ·  长按 C 蓄力', 128, y + 126, { size: 7.2, weight: 700, color: '#6f8fc4', align: 'center' });
+    T.draw(ctx, 'Q / E 切换武器 · 长按 C 蓄力 · 空格 冲刺', 128, y + 126, { size: 7.2, weight: 700, color: '#6f8fc4', align: 'center' });
   };
 
   // ==================== 武器获得 ====================

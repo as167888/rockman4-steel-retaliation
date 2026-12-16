@@ -30,6 +30,10 @@ await key('ArrowDown', true); await sleep(30); await tap('KeyV', 40);
 log('slide:', await page.evaluate('__RM_GAME.player.state'), await page.evaluate('__RM_GAME.player.h'));
 await key('ArrowDown', false); await sleep(450);
 log('after slide:', await page.evaluate('__RM_GAME.player.state'), await page.evaluate('__RM_GAME.player.h'));
+// 空格冲刺（不按方向键下）
+await tap('Space', 40);
+log('space dash:', await page.evaluate('[__RM_GAME.player.state, __RM_GAME.player.h]'));
+await sleep(700);
 await page.evaluate('__RM_GAME.enemies = []; __RM_GAME.shots = []');
 await tap('KeyC', 40); await sleep(80);
 log('tap C shots:', await page.evaluate('__RM_GAME.shots.map(s=>s.kind)'));
