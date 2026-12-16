@@ -7,6 +7,14 @@
 
 ---
 
+## 🌐 在线试玩
+
+- **打开即玩（GitHub Pages）**：<https://as167888.github.io/rockman4-steel-retaliation/>
+- **GitHub 仓库**：<https://github.com/as167888/rockman4-steel-retaliation>
+- 无需下载安装，电脑或手机浏览器打开即可游玩（首次按键或点击后开启声音；触屏设备自动显示虚拟按键）。
+
+---
+
 ## 一、快速开始
 
 - 双击 **`启动游戏.bat`**（或直接用 Edge / Chrome / Firefox 打开 `index.html`）。
